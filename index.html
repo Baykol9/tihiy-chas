@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тихий час — одеяла и подушки</title>
+<meta name="description" content="Одеяла, подушки и спальные комплекты. Заказ в Telegram.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2314261f'/%3E%3Cpath d='M20 7a10 10 0 1 0 5 15A8 8 0 0 1 20 7z' fill='%23f2d9a6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f4efe6;--card:#fffcf7;--ink:#1f1c18;--muted:#6b6358;--gold:#a9844a;--gold-l:#d9bd85;--dark:#14261f;--dark2:#3a1f22;--line:#e1d7c5;--soft:#ece4d5}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,"Segoe UI",sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%;object-fit:cover;background:var(--soft)}
+h1,h2,h3,.logo,.cat span,.price{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.15}
+h2{font-size:clamp(32px,4.6vw,48px);margin-bottom:10px}
+h2::after{content:"";display:block;width:56px;height:1px;background:var(--gold);margin-top:14px}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section{padding:84px 0}
+.lead{color:var(--muted);max-width:560px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:transparent;border-radius:2px;padding:10px 18px;font-weight:600;transition:background .25s,border-color .25s,color .25s}
+button:hover{border-color:var(--gold)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn{display:inline-block;text-decoration:none;padding:15px 32px;border:1px solid var(--ink);border-radius:2px;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;transition:background .25s,color .25s}
+.primary{background:var(--dark);border-color:var(--dark);color:#f7f0e1}
+.primary:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+.on{background:var(--ink);border-color:var(--ink);color:#f7f0e1}
+
+header{position:sticky;top:0;z-index:20;background:rgba(20,38,31,.97);color:#f2ead9;border-bottom:1px solid rgba(217,189,133,.35)}
+header .wrap{display:flex;align-items:center;gap:10px;height:74px}
+.logo{font-size:28px;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto;white-space:nowrap;letter-spacing:.02em}
+.logo svg{width:30px;height:30px}
+nav{display:flex;gap:30px;margin-right:20px}
+nav a{text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:color .2s}
+nav a:hover{color:var(--gold-l)}
+.switch{display:flex;border:1px solid rgba(217,189,133,.4);border-radius:2px;flex:none}
+.switch button{border:0;padding:4px 10px;font-size:12px;min-width:34px}
+.switch button.active{background:var(--gold-l);color:var(--dark)}
+.icon-btn{display:flex;align-items:center;gap:8px;padding:8px 12px;border-color:rgba(217,189,133,.4)}
+.icon-btn svg{width:18px;height:18px}
+.badge{background:var(--gold);color:#fff;border-radius:99px;font-size:11px;min-width:19px;padding:0 5px;line-height:19px;text-align:center}
+
+.hero{position:relative;color:#f7f0e1;min-height:min(680px,86vh);display:flex;align-items:center;background:var(--dark) url("https://images.unsplash.com/photo-1609587622067-1d153cbd0f7a?auto=format&fit=crop&w=1900&q=80") center/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,22,18,.9),rgba(14,22,18,.55) 55%,rgba(14,22,18,.15))}
+.hero .wrap{position:relative;width:100%;padding-top:70px;padding-bottom:90px}
+.hero h1{font-size:clamp(44px,6.6vw,84px);max-width:720px;font-weight:500}
+.hero h1 em{color:var(--gold-l)}
+.hero p{font-size:18px;max-width:470px;margin:22px 0 34px;color:#e6ddca}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn{border-color:rgba(247,240,225,.6)}
+.hero .btn:hover{background:rgba(247,240,225,.14)}
+.hero .btn.primary{background:var(--gold);border-color:var(--gold)}
+.hero .btn.primary:hover{background:#8f6e3a}
+
+.perk-band{background:var(--dark);color:#cfc6b2;border-top:1px solid rgba(217,189,133,.35)}
+.perks{display:grid;grid-template-columns:repeat(4,1fr);padding-top:30px;padding-bottom:30px}
+.perk{padding:4px 22px;border-left:1px solid rgba(217,189,133,.3);font-size:14px}
+.perk:first-child{border-left:0;padding-left:0}
+.perk b{display:block;color:var(--gold-l);font:600 22px "Cormorant Garamond",Georgia,serif}
+
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.cat{position:relative;border:0;padding:0;overflow:hidden;text-align:left;color:#fff;aspect-ratio:3/4}
+.cat img{position:absolute;inset:0;width:100%;height:100%;transition:transform .8s}
+.cat:hover img{transform:scale(1.06)}
+.cat span{position:absolute;inset:auto 0 0;padding:90px 26px 24px;font-size:34px;background:linear-gradient(transparent,rgba(12,14,10,.85))}
+.cat small{display:block;font:500 14px Manrope,sans-serif;color:var(--gold-l)}
+
+#catalog{background:var(--card)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 12px;align-items:center}
+.tools .grow{flex:1}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:11px 14px;width:100%}
+.tools input{width:240px}
+.tools select{width:auto}
+#count{color:var(--muted);font-size:13px;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:40px 24px}
+.item{display:flex;flex-direction:column}
+.pic{position:relative;overflow:hidden}
+.pic>button.open{display:block;width:100%;border:0;padding:0}
+.pic img{width:100%;aspect-ratio:4/5;transition:transform .8s}
+.item:hover .pic img{transform:scale(1.05)}
+.tag{position:absolute;left:0;top:16px;background:var(--dark);color:var(--gold-l);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;pointer-events:none}
+.heart{position:absolute;right:12px;top:12px;width:38px;height:38px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(255,252,247,.92);font-size:20px;line-height:1;color:var(--ink)}
+.heart.active{color:#8e2f3c}
+.body{padding:16px 0 0;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h3{font-size:26px}
+.body h3 button{border:0;padding:0;font:inherit;text-align:left}
+.meta{font-size:13px;color:var(--muted)}
+.dots{display:inline-block;letter-spacing:3px;color:var(--gold);font-size:10px}
+.swatches{display:flex;gap:10px}
+.swatch{width:24px;height:24px;padding:0;border-radius:50%;border:1px solid rgba(0,0,0,.18)}
+.swatch.active{box-shadow:0 0 0 2px var(--card),0 0 0 3px var(--ink)}
+.body select{padding:9px 12px;font-size:14px}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;border-top:1px solid var(--line);padding-top:12px}
+.buy button{font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:12px 18px}
+.price{font-size:30px;white-space:nowrap}
+.empty{grid-column:1/-1;text-align:center;padding:50px 0;color:var(--muted)}
+
+.quiz{background:var(--dark2);color:#f4e9dc;padding:clamp(28px,6vw,64px);border:1px solid var(--gold);outline:1px solid rgba(169,132,74,.45);outline-offset:8px}
+.quiz .lead{color:#d9c6b8}
+.quiz-box{margin-top:30px;min-height:220px}
+.quiz h3{font-size:32px;margin:6px 0 20px}
+.step{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-l);font-weight:700}
+.answers{display:flex;flex-wrap:wrap;gap:12px}
+.quiz button{border-color:rgba(217,189,133,.6)}
+.quiz button:hover{background:var(--gold-l);color:var(--dark2)}
+.answers button{padding:14px 28px}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,300px));gap:18px;margin-bottom:22px}
+.quiz .result{background:var(--card);color:var(--ink);padding:0;text-align:left}
+.result img{width:100%;aspect-ratio:4/3}
+.result span{display:block;padding:12px 16px 16px}
+
+#size{background:var(--soft)}
+.size-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0}
+.size-info{background:var(--card);border-left:2px solid var(--gold);padding:20px 24px;font-size:17px}
+.size-info p+p{margin-top:8px}
+#bed{width:100%;max-width:420px;margin:0 auto;display:block}
+#bed rect{transition:all .35s}
+#bFrame{fill:#6e4f35}#bSheet{fill:#fffcf7}#bP1,#bP2{fill:#efe7d8;stroke:#cdbb9b}#bQuilt{fill:#14261f;fill-opacity:.93;stroke:#d9bd85}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:36px 0 70px;list-style:none;counter-reset:s;border-block:1px solid var(--line)}
+.steps li{counter-increment:s;padding:24px 22px;color:var(--muted);font-size:14px}
+.steps li+li{border-left:1px solid var(--line)}
+.steps li::before{content:"0" counter(s);display:block;font:500 40px "Cormorant Garamond",Georgia,serif;color:var(--gold);margin-bottom:8px}
+.steps b{display:block;color:var(--ink);font-size:16px}
+details{border-bottom:1px solid var(--line);padding:18px 0;max-width:780px}
+summary{cursor:pointer;font:600 22px "Cormorant Garamond",Georgia,serif}
+details p{color:var(--muted);margin-top:8px}
+
+footer{background:var(--dark);color:#bfb6a2;padding:56px 0;font-size:14px;border-top:1px solid var(--gold)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between}
+footer b{color:var(--gold-l);display:block;margin-bottom:8px;font:600 22px "Cormorant Garamond",Georgia,serif}
+footer strong{color:#f2ead9}
+
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(12,16,13,.65)}
+.drawer{margin:0 0 0 auto;width:min(460px,100%);max-width:100%;height:100%;max-height:100%}
+.modal{margin:auto;width:min(900px,calc(100% - 24px));max-height:calc(100% - 24px)}
+.d-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px;position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:1px solid var(--line)}
+.d-head h2{font-size:30px;margin:0}
+.d-head h2::after{display:none}
+.x{width:40px;height:40px;padding:0;font-size:22px;line-height:1;flex:none}
+.d-body{padding:20px 22px 30px}
+.line{display:grid;grid-template-columns:78px 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.line img{aspect-ratio:4/5;width:100%}
+.line small{display:block;color:var(--muted)}
+.qty{display:flex;align-items:center;gap:8px;margin-top:6px}
+.qty button{width:30px;height:30px;padding:0}
+.right{text-align:right;font-weight:700;white-space:nowrap}
+.link{border:0;padding:0;color:var(--muted);text-decoration:underline;font-weight:500;font-size:13px}
+.free{background:var(--soft);padding:12px 14px;margin:16px 0;font-size:14px}
+.bar{height:3px;background:#d8ccb4;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .35s}
+.sum{display:flex;justify-content:space-between;font-size:15px;margin-top:6px}
+.sum.total{font:600 30px "Cormorant Garamond",Georgia,serif;margin:10px 0 20px}
+form{display:flex;flex-direction:column;gap:12px}
+label{font-size:13px;font-weight:700;display:flex;flex-direction:column;gap:4px}
+.wide{width:100%;padding:15px}
+.note{background:#f7ebd0;padding:14px;margin-top:14px;font-size:14px}
+.note textarea{margin:10px 0;font-size:13px}
+.product{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.product>img{width:100%;aspect-ratio:4/5}
+.product .info{display:flex;flex-direction:column;gap:14px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:14px}
+dt{color:var(--muted)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140px);background:var(--dark);color:#f7f0e1;border:1px solid var(--gold);padding:10px 12px 10px 20px;display:flex;gap:14px;align-items:center;z-index:30;box-shadow:0 14px 34px rgba(0,0,0,.3);transition:transform .3s,visibility .3s;visibility:hidden;width:max-content;max-width:calc(100% - 24px);font-size:14px}
+#toast.show{transform:translate(-50%,0);visibility:visible}
+#toast button{border-color:var(--gold-l);padding:6px 14px}
+
+@media(max-width:960px){
+  nav{display:none}
+  .size-wrap,.product{grid-template-columns:1fr}
+  .perks{grid-template-columns:1fr 1fr;gap:20px 0}
+  .perk:nth-child(3){border-left:0;padding-left:0}
+  .steps{grid-template-columns:1fr 1fr}
+  .steps li:nth-child(3){border-left:0}
+  section{padding:56px 0}
+}
+@media(max-width:600px){
+  html{scroll-padding-top:122px}
+  .wrap{padding:0 16px}
+  header .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:8px;row-gap:8px}
+  .switch{order:2}
+  #curSwitch{margin-left:auto}
+  .logo{font-size:24px}
+  .icon-btn .txt{display:none}
+  .hero{min-height:600px;background-position:65% center}
+  .hero::before{background:linear-gradient(0deg,rgba(14,22,18,.95),rgba(14,22,18,.45))}
+  .hero{align-items:flex-end}
+  .hero .wrap{padding-bottom:40px}
+  .actions .btn{width:100%;text-align:center}
+  .perk{padding:0 10px}
+  .cats{grid-template-columns:1fr}
+  .cat{aspect-ratio:4/3}
+  .tools input,.tools select{width:100%}
+  .tools .grow{display:none}
+  .grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#243049"/><path d="M20 7a10 10 0 1 0 5 15A8 8 0 0 1 20 7z" fill="#f2d9a6"/></svg><span data-en="Quiet Hour">Тихий час</span></a>
+  <nav aria-label="Разделы" data-en-label="Sections"><a href="#catalog" data-en="Catalog">Каталог</a><a href="#quiz" data-en="Finder">Подбор</a><a href="#size" data-en="Sizes">Размеры</a><a href="#delivery" data-en="Delivery">Доставка</a></nav>
+  <div class="switch" id="langSwitch" role="group" aria-label="Язык / Language"><button type="button" data-v="ru">RU</button><button type="button" data-v="en">EN</button></div>
+  <div class="switch" id="curSwitch" role="group" aria-label="Валюта" data-en-label="Currency"><button type="button" data-v="USD">$</button><button type="button" data-v="RUB">₽</button></div>
+  <button class="icon-btn" id="openFav" aria-label="Избранное" data-en-label="Favourites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-8-4.8-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6.200-8 11-8 11z"/></svg><span class="badge" id="favCount">0</span></button>
+  <button class="icon-btn" id="openCart" aria-label="Корзина" data-en-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1.2 12H6.200zM9 10V6a3 3 0 0 1 6 0v4"/></svg><span class="txt" data-en="Cart">Корзина</span><span class="badge" id="cartCount">0</span></button>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+    <h1 data-en="Blankets and pillows for <em>a good night’s sleep</em>">Одеяла и подушки, в которых <em>высыпаешься</em></h1>
+    <p data-en="We’ll match them to the season, your bed size and the way you sleep. Ordering on Telegram takes a couple of minutes.">Подберём по сезону, размеру кровати и тому, как вы спите. Заказ оформляется в Telegram за пару минут.</p>
+    <div class="actions"><a class="btn primary" href="#catalog" data-en="Browse the catalog">Смотреть каталог</a><a class="btn" href="#quiz" data-en="Help me choose">Подобрать за меня</a></div>
+</div></div>
+<div class="perk-band"><div class="wrap perks">
+  <div class="perk" data-en="<b>City delivery</b>1–2 days after you order"><b>Доставка по городу</b>1–2 дня после заказа</div>
+  <div class="perk" id="perkFree"></div>
+  <div class="perk" data-en="<b>Pay on delivery</b>cash or bank transfer"><b>Оплата при получении</b>наличными или переводом</div>
+  <div class="perk" data-en="<b>14-day exchange</b>if the package is unopened"><b>Обмен 14 дней</b>если упаковка не вскрыта</div>
+</div></div>
+
+<section><div class="wrap">
+  <h2 data-en="What are you looking for?">Что ищете?</h2>
+  <div class="cats" id="cats"></div>
+</div></section>
+
+<section id="catalog"><div class="wrap">
+  <h2 data-en="Catalog">Каталог</h2>
+  <p class="lead" data-en="Tap a photo for details. Choose the size and fabric colour on the card; photos are samples.">Нажмите на фото, чтобы узнать подробности. Размер и цвет ткани можно выбрать в карточке; на фото — образцы.</p>
+  <div class="tools">
+    <div id="tabs" class="actions"></div>
+    <span class="grow"></span>
+    <input id="search" type="search" placeholder="Поиск: пух, бамбук…" aria-label="Поиск" data-en-ph="Search: down, bamboo…" data-en-label="Search">
+    <select id="season" aria-label="Теплота одеяла" data-en-label="Blanket warmth"><option value="0" data-en="Any warmth">Любая теплота</option><option value="1" data-en="Light, for summer">Лёгкие, на лето</option><option value="2" data-en="All-season">Всесезонные</option><option value="3" data-en="Warm, for winter">Тёплые, на зиму</option></select>
+    <select id="sort" aria-label="Сортировка" data-en-label="Sort"><option value="" data-en="Most popular">Сначала популярные</option><option value="up" data-en="Price: low to high">Сначала дешевле</option><option value="down" data-en="Price: high to low">Сначала дороже</option></select>
+  </div>
+  <p id="count" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="quiz"><div class="wrap"><div class="quiz">
+  <h2 data-en="Not sure what to choose?">Не знаете, что выбрать?</h2>
+  <p class="lead" data-en="Answer three questions and we’ll suggest a blanket and a pillow.">Ответьте на три вопроса, и мы предложим одеяло и подушку.</p>
+  <div class="quiz-box" id="quizBox" aria-live="polite"></div>
+</div></div></section>
+
+<section id="size"><div class="wrap size-wrap">
+  <div>
+    <h2 data-en="Which size do you need?">Какой размер нужен?</h2>
+    <p class="lead" data-en="Choose your bed width.">Выберите ширину кровати.</p>
+    <div class="chips" id="bedChips"></div>
+    <div class="size-info" id="sizeInfo" aria-live="polite"></div>
+  </div>
+  <svg id="bed" viewBox="0 0 300 300" role="img" aria-label="Схема: одеяло на кровати" data-en-label="Diagram: a blanket on a bed">
+    <rect id="bFrame" y="30" height="250" rx="16" fill="#d9cdb8"/>
+    <rect id="bSheet" y="38" height="234" rx="10" fill="#fffdf9"/>
+    <rect id="bP1" y="50" height="42" rx="16" fill="#e8dfd0" stroke="#cdbfa6"/>
+    <rect id="bP2" y="50" height="42" rx="16" fill="#e8dfd0" stroke="#cdbfa6"/>
+    <rect id="bQuilt" y="102" rx="14" fill="#b4603f" fill-opacity=".85"/>
+  </svg>
+</div></section>
+
+<section id="delivery"><div class="wrap">
+  <h2 data-en="How to order">Как заказать</h2>
+  <ol class="steps">
+    <li data-en="<b>Choose</b>Add items to your cart."><b>Выберите</b>Добавьте товары в корзину.</li>
+    <li data-en="<b>Fill in</b>Your name, phone and address."><b>Заполните</b>Имя, телефон и адрес.</li>
+    <li data-en="<b>Send</b>Your order opens as a ready Telegram message."><b>Отправьте</b>Заказ откроется готовым сообщением в Telegram.</li>
+    <li data-en="<b>Receive</b>We confirm the time and deliver."><b>Получите</b>Мы подтвердим время и привезём.</li>
+  </ol>
+  <h2 data-en="Frequently asked questions">Частые вопросы</h2>
+  <details><summary data-en="Can blankets and pillows be washed?">Можно ли стирать одеяла и подушки?</summary><p data-en="Synthetic and bamboo items are usually washed at 30–40 °C. Down and wool are best dry-cleaned. The care label gives the exact instructions.">Синтетические и бамбуковые обычно стирают при 30–40 °C. Пух и шерсть лучше отдавать в химчистку. Точный режим указан на ярлыке.</p></details>
+  <details><summary data-en="What should I choose if I have allergies?">Что выбрать, если есть аллергия?</summary><p data-en="Look for items without down or wool: hollow fibre, bamboo, memory foam. If your allergy is severe, ask a doctor.">Обратите внимание на товары без пуха и шерсти: холлофайбер, бамбук, пена с памятью. При сильной аллергии посоветуйтесь с врачом.</p></details>
+  <details><summary data-en="Which pillow suits side sleepers?">Какая подушка подойдёт для сна на боку?</summary><p data-en="Usually a higher, firmer one: it fills the gap between shoulder and head. Back sleepers do well with a medium pillow, stomach sleepers with a soft, low one.">Как правило, более высокая и упругая: она заполняет расстояние между плечом и головой. Для сна на спине — средняя, на животе — мягкая и низкая.</p></details>
+  <details><summary data-en="Can I return an item?">Можно ли вернуть товар?</summary><p data-en="Within 14 days, if the package is unopened and the item is unused.">В течение 14 дней, если упаковка не вскрыта и товаром не пользовались.</p></details>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><span data-en="<b>Quiet Hour</b>Blankets, pillows and sets<br><strong>Educational project.</strong> Names, prices and terms are examples"><b>Тихий час</b>Одеяла, подушки и комплекты<br><strong>Учебный проект.</strong> Названия, цены и условия — примеры</span><br><span id="rateNote"></span></div>
+  <div data-en="<b>Contacts</b>Bishkek, shop address<br>Daily 09:00–20:00"><b>Контакты</b>г. Бишкек, адрес магазина<br>Ежедневно 09:00–20:00</div>
+  <div data-en="<b>Orders</b>Via Telegram, from the cart on this site"><b>Заказ</b>В Telegram, через корзину на сайте</div>
+</div></footer>
+
+<dialog id="cart" class="drawer" aria-label="Корзина" data-en-label="Cart">
+  <div class="d-head"><h2 data-en="Cart">Корзина</h2><button class="x" data-close aria-label="Закрыть" data-en-label="Close">×</button></div>
+  <div class="d-body">
+    <div id="lines"></div>
+    <div id="summary"></div>
+    <form id="order">
+      <label><span data-en="Your name">Ваше имя</span><input name="who" required autocomplete="name"></label>
+      <label><span data-en="Phone">Телефон</span><input name="phone" type="tel" required autocomplete="tel" placeholder="+996 ___ ___ ___" pattern="[\d\s\(\)\+\-]{9,}" title="Не меньше 9 цифр" data-en-title="At least 9 digits"></label>
+      <label><span data-en="Delivery address">Адрес доставки</span><textarea name="address" rows="2" required></textarea></label>
+      <label><span data-en="Comment (optional)">Комментарий (необязательно)</span><textarea name="comment" rows="2"></textarea></label>
+      <button class="primary wide" data-en="Send order on Telegram">Отправить заказ в Telegram</button>
+    </form>
+    <div class="note" id="noPhone" hidden>
+      <span id="noteText"></span>
+      <textarea id="orderText" rows="8" readonly></textarea>
+      <button type="button" id="copy" data-en="Copy order">Скопировать заказ</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="product" class="modal"><div class="d-head"><h2 id="pName"></h2><button class="x" data-close aria-label="Закрыть" data-en-label="Close">×</button></div><div class="d-body" id="pBody"></div></dialog>
+
+<div id="toast" role="status"><span id="toastText"></span><button id="toastCart" data-en="Open cart">Открыть корзину</button></div>
+
+<script>
+/* ============ НАСТРОЙКИ МАГАЗИНА — меняйте здесь ============ */
+const TELEGRAM = "";          // ваше имя пользователя в Telegram без @, например "ivan_shop"
+const RUB_RATE = 80;          // ПРИМЕРНЫЙ курс: сколько рублей за 1 доллар. Проверьте и поменяйте.
+const DELIVERY = 2;           // стоимость доставки, $
+const FREE_FROM = 50;         // бесплатная доставка от этой суммы, $
+// Все цены ниже — в долларах. Рубли считаются сами по курсу.
+
+/* ============ ТОВАРЫ-ПРИМЕРЫ ============
+   sizes: [размер, цена]. colors: номера из списка COLORS.
+   Чтобы поставить своё фото: добавьте в товар  photo:"foto1.jpg"  и положите файл рядом с index.html. */
+const COLORS = [["Белый","#f4f2ed","White"],["Слоновая кость","#e8dcc2","Ivory"],["Лён","#c3ac88","Linen"],["Пудровый","#c9a39a","Powder"],["Шалфей","#8d9a82","Sage"],["Графит","#4a4c50","Graphite"],["Горчичный","#b58a3c","Mustard"]];
+const BLANKET = ["140×205","172×205","200×220"], PILLOW = ["50×70","70×70"];
+const sz = (names, prices) => names.map((n, i) => [n, prices[i]]);
+
+const ITEMS = [
+ {id:"b1",cat:"blanket",name:"Зимнее облако",filler:"Гусиный пух",warmth:3,tag:"Хит",sizes:sz(BLANKET,[45,52,63]),colors:[4,0,2],quilt:"square",text:"Пышное и лёгкое одеяло для холодных ночей."},
+ {id:"p1",cat:"pillow",name:"Мягкий сон",filler:"Пух и перо",firm:1,sizes:sz(PILLOW,[14,17]),colors:[2,0,4],text:"Мягкая подушка, которая легко принимает нужную форму."},
+ {id:"b2",cat:"blanket",name:"Караван",filler:"Верблюжья шерсть",warmth:3,sizes:sz(BLANKET,[36,42,51]),colors:[1,6],quilt:"diamond",text:"Тёплое и дышащее одеяло из шерсти."},
+ {id:"p2",cat:"pillow",name:"Опора",filler:"Пена с памятью",firm:3,tag:"Для шеи",clean:true,sizes:sz(["40×60","50×70"],[19,24]),colors:[5,0],quilt:"wave",text:"Упругая подушка, повторяет изгиб шеи и плеч."},
+ {id:"s1",cat:"set",name:"Комплект «Спальня»",filler:"Холлофайбер",warmth:2,clean:true,tag:"Выгодно",sizes:sz(BLANKET,[39,45,52]),colors:[3,4,2,0],quilt:"square",text:"Всесезонное одеяло и две подушки 50×70."},
+ {id:"b3",cat:"blanket",name:"Бамбуковая роща",filler:"Бамбуковое волокно",warmth:2,clean:true,sizes:sz(BLANKET,[25,29,35]),colors:[3,0,4],quilt:"wave",text:"Гладкое всесезонное одеяло, приятное к телу."},
+ {id:"p3",cat:"pillow",name:"Свежесть",filler:"Бамбуковое волокно",firm:2,tag:"Хит",clean:true,sizes:sz(PILLOW,[9,11]),colors:[3,0],quilt:"diamond",text:"Средней жёсткости, в стёганом чехле на молнии."},
+ {id:"b4",cat:"blanket",name:"Летний бриз",filler:"Холлофайбер",warmth:1,clean:true,sizes:sz(BLANKET,[14,17,21]),colors:[4,2,0],quilt:"stripe",text:"Тонкое одеяло для жарких ночей, легко стирается."},
+ {id:"p4",cat:"pillow",name:"Гречишное поле",filler:"Лузга гречихи",firm:3,clean:true,sizes:sz(["40×60","50×70"],[10,13]),colors:[1,0],text:"Плотная подушка, наполнитель можно отсыпать по высоте."},
+ {id:"b5",cat:"blanket",name:"Горная отара",filler:"Овечья шерсть",warmth:2,sizes:sz(BLANKET,[29,34,41]),colors:[0,1,5],quilt:"diamond",text:"Одеяло на большую часть года."},
+ {id:"p5",cat:"pillow",name:"На каждый день",filler:"Холлофайбер",firm:2,clean:true,sizes:sz(PILLOW,[6,7]),colors:[0,2,4],text:"Простая и недорогая подушка, стирается в машине."},
+ {id:"s2",cat:"set",name:"Комплект «Тёплая зима»",filler:"Овечья шерсть",warmth:3,sizes:sz(BLANKET,[52,59,69]),colors:[6,1,5],quilt:"diamond",text:"Тёплое одеяло и две подушки 50×70."}
+];
+
+// Английские названия и описания
+const EN = {
+ b1:{name:"Winter Cloud",filler:"Goose down",tag:"Bestseller",text:"A fluffy, light blanket for cold nights."},
+ p1:{name:"Soft Dream",filler:"Down and feather",text:"A soft pillow that easily takes the shape you need."},
+ b2:{name:"Caravan",filler:"Camel wool",text:"A warm, breathable wool blanket."},
+ p2:{name:"Support",filler:"Memory foam",tag:"For the neck",text:"A firm pillow that follows the curve of neck and shoulders."},
+ s1:{name:"“Bedroom” set",filler:"Hollow fibre",tag:"Great value",text:"An all-season blanket and two 50×70 pillows."},
+ b3:{name:"Bamboo Grove",filler:"Bamboo fibre",text:"A smooth all-season blanket, pleasant on the skin."},
+ p3:{name:"Freshness",filler:"Bamboo fibre",tag:"Bestseller",text:"Medium firmness, in a quilted zip cover."},
+ b4:{name:"Summer Breeze",filler:"Hollow fibre",text:"A thin blanket for hot nights, easy to wash."},
+ p4:{name:"Buckwheat Field",filler:"Buckwheat hulls",text:"A dense pillow; remove some filling to adjust the height."},
+ b5:{name:"Mountain Flock",filler:"Sheep wool",text:"A blanket for most of the year."},
+ p5:{name:"Everyday",filler:"Hollow fibre",text:"A simple, affordable, machine-washable pillow."},
+ s2:{name:"“Warm Winter” set",filler:"Sheep wool",text:"A warm blanket and two 50×70 pillows."}
+};
+
+/* ============ ФОТОГРАФИИ ============
+   Примеры с unsplash.com (бесплатная лицензия). Замените на фото своих товаров:
+   добавьте в товар  photo:"foto1.jpg"  и положите файл рядом с index.html. */
+const PHOTOS = {
+  b1:"1684841566323-24a0a9961f19", b2:"1522444278776-b4adce133d57", b3:"1762199904164-fff3ac17fc9e",
+  b4:"1762199904064-56ddc38eda99", b5:"1698746158409-31df3573756f",
+  p1:"1539438050859-39219d86bde8", p2:"1620751852890-a89137ec78b9", p3:"1698746044395-85beb2b04522",
+  p4:"1652161853855-005106816b9f", p5:"1691256676366-370303d55b61",
+  s1:"1688384452844-8364c3e2fc28", s2:"1672975506913-156aa3fee594",
+  blanket:"1674475760615-73cb0da3796a", pillow:"1698746044395-85beb2b04522", set:"1688383454669-9f5cc5991778"
+};
+const photo = key => "https://images.unsplash.com/photo-" + PHOTOS[key] + "?auto=format&fit=crop&w=720&h=900&q=75";
+const picture = item => item.photo || photo(item.id);
+
+/* ============ МАГАЗИН ============ */
+const $ = id => document.getElementById(id);
+function pref(k, allowed) { try { const v = localStorage.getItem(k); return allowed.includes(v) ? v : allowed[0]; } catch (e) { return allowed[0]; } }
+let lang = pref("th_lang", ["ru", "en"]), cur = pref("th_cur", ["USD", "RUB"]);
+const T = (ru, en) => lang === "en" ? en : ru;
+const conv = usd => cur === "RUB" ? Math.round(usd * RUB_RATE) : usd;                 // из долларов в выбранную валюту
+const show = v => { const n = v.toLocaleString(T("ru-RU", "en-US")); return cur === "RUB" ? n + " ₽" : "$" + n; };
+const money = usd => show(conv(usd));
+const tr = (item, key) => lang === "en" ? EN[item.id][key] : item[key];
+const colorName = i => COLORS[i][T(0, 2)];
+const cm = s => s + T(" см", " cm");
+const byId = id => ITEMS.find(i => i.id === id);
+const WARM = { 1: ["лёгкое", "light"], 2: ["всесезонное", "all-season"], 3: ["тёплое", "warm"] }, FIRM = { 1: ["мягкая", "soft"], 2: ["средняя", "medium"], 3: ["упругая", "firm"] };
+const CATS = { all: ["Все", "All"], blanket: ["Одеяла", "Blankets"], pillow: ["Подушки", "Pillows"], set: ["Комплекты", "Sets"] };
+const word = p => T(p[0], p[1]);
+function load(k, def) { try { const v = JSON.parse(localStorage.getItem(k)); return Array.isArray(v) ? v : def; } catch (e) { return def; } }
+function save() { try { localStorage.setItem("th_cart", JSON.stringify(cart)); localStorage.setItem("th_fav", JSON.stringify(favs)); } catch (e) {} }
+let cart = load("th_cart", []).filter(l => byId(l.id) && byId(l.id).sizes[l.size] && COLORS[l.color] && l.n > 0);
+let favs = load("th_fav", []).filter(byId);
+let cat = "all", onlyFav = false;
+const pick = {}; ITEMS.forEach(i => pick[i.id] = { color: i.colors[0], size: 0 });
+
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+function btn(text, fn, cls, label) { const b = el("button", cls, text); b.type = "button"; b.onclick = fn; if (label) b.setAttribute("aria-label", label); return b; }
+function image(src, alt) { const i = el("img"); i.src = src; i.alt = alt; return i; }
+function specs(i) {
+  const n = i.warmth || i.firm;
+  return [tr(i, "filler") + " · " + word(i.warmth ? WARM[n] : FIRM[n]) + " ", "●".repeat(n) + "○".repeat(3 - n)];
+}
+function meta(i) { const [t, d] = specs(i), m = el("div", "meta", t); m.append(el("span", "dots", d)); return m; }
+
+// цвет + размер + цена + кнопка; используется в карточке и в окне товара
+function chooser(item, img) {
+  const p = pick[item.id], frag = document.createDocumentFragment();
+  const sw = el("div", "swatches"), price = el("span", "price", money(item.sizes[p.size][1]));
+  item.colors.forEach(ci => {
+    const b = btn("", () => { p.color = ci; img.src = picture(item, ci); sw.querySelectorAll("button").forEach(x => { x.classList.toggle("active", x === b); x.setAttribute("aria-pressed", x === b); }); }, "swatch" + (ci === p.color ? " active" : ""), T("Цвет: ", "Colour: ") + colorName(ci));
+    b.style.background = COLORS[ci][1]; b.title = colorName(ci); b.setAttribute("aria-pressed", ci === p.color);
+    sw.append(b);
+  });
+  const sel = el("select"); sel.setAttribute("aria-label", T("Размер", "Size"));
+  item.sizes.forEach(([n], k) => sel.add(new Option(T("Размер ", "Size ") + cm(n), k)));
+  sel.value = p.size;
+  sel.onchange = () => { p.size = +sel.value; price.textContent = money(item.sizes[p.size][1]); };
+  const buy = el("div", "buy");
+  buy.append(price, btn(T("В корзину", "Add to cart"), () => add(item.id), "primary"));
+  frag.append(sw, sel, buy);
+  return frag;
+}
+
+function card(item) {
+  const a = el("article", "item " + item.cat), pic = el("div", "pic"), img = image(picture(item, pick[item.id].color), tr(item, "name"));
+  const open = btn("", () => openProduct(item), "open", T("Подробнее: ", "Details: ") + tr(item, "name")); open.append(img);
+  const on = favs.includes(item.id);
+  const heart = btn(on ? "♥" : "♡", () => toggleFav(item.id), "heart" + (on ? " active" : ""), (on ? T("Убрать из избранного: ", "Remove from favourites: ") : T("В избранное: ", "Add to favourites: ")) + tr(item, "name"));
+  heart.dataset.fav = item.id;
+  pic.append(open, heart); if (item.tag) pic.append(el("span", "tag", tr(item, "tag")));
+  const body = el("div", "body"), h = el("h3"); h.append(btn(tr(item, "name"), () => openProduct(item)));
+  body.append(h, meta(item), chooser(item, img));
+  a.append(pic, body);
+  return a;
+}
+
+function renderGrid() {
+  const q = $("search").value.trim().toLowerCase().replace(/ё/g, "е"), season = +$("season").value, sort = $("sort").value;
+  const list = ITEMS.filter(i => (cat === "all" || i.cat === cat) && (!onlyFav || favs.includes(i.id)) && (!season || i.warmth === season)
+    && [i.name, i.filler, i.text, ...CATS[i.cat], EN[i.id].name, EN[i.id].filler, EN[i.id].text].join(" ").toLowerCase().replace(/ё/g, "е").includes(q));
+  if (sort) list.sort((a, b) => (a.sizes[0][1] - b.sizes[0][1]) * (sort === "up" ? 1 : -1));
+  $("grid").replaceChildren(...list.map(card));
+  if (!list.length) {
+    const e = el("div", "empty");
+    e.append(el("p", "", onlyFav && !favs.length ? T("В избранном пока пусто. Нажмите ♡ на товаре.", "No favourites yet. Tap ♡ on an item.") : T("Ничего не нашлось.", "Nothing found.")), btn(T("Показать все товары", "Show all items"), reset));
+    $("grid").append(e);
+  }
+  $("count").textContent = (onlyFav ? T("Избранное. ", "Favourites. ") : "") + T("Показано товаров: ", "Items shown: ") + list.length;
+  $("tabs").replaceChildren(...Object.keys(CATS).map(k => btn(word(CATS[k]), () => setCat(k), cat === k && !onlyFav ? "on" : "")),
+    btn(T("♥ Избранное", "♥ Favourites"), () => { onlyFav = !onlyFav; cat = "all"; renderGrid(); }, onlyFav ? "on" : ""));
+}
+function reset() { cat = "all"; onlyFav = false; $("search").value = ""; $("season").value = "0"; renderGrid(); }
+function setCat(k) { cat = k; onlyFav = false; if (k === "pillow") $("season").value = "0"; renderGrid(); }
+
+function toggleFav(id) {
+  favs = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id];
+  save(); $("favCount").textContent = favs.length;
+  const y = scrollY; renderGrid(); scrollTo({ top: y, behavior: "instant" });
+  const h = document.querySelector('[data-fav="' + id + '"]'); if (h) h.focus({ preventScroll: true });
+}
+
+let toastTimer;
+function add(id) {
+  const p = pick[id], old = cart.find(l => l.id === id && l.size === p.size && l.color === p.color);
+  if (old) old.n = Math.min(99, old.n + 1); else cart.push({ id, size: p.size, color: p.color, n: 1 });
+  renderCart();
+  if ($("product").open) $("product").close();
+  $("toastText").textContent = T("Добавлено: ", "Added: ") + tr(byId(id), "name");
+  $("toast").classList.add("show"); clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $("toast").classList.remove("show"), 3200);
+}
+const unit = l => byId(l.id).sizes[l.size][1];
+const goodsUsd = () => cart.reduce((s, l) => s + unit(l) * l.n, 0);
+const goods = () => cart.reduce((s, l) => s + conv(unit(l)) * l.n, 0);              // в выбранной валюте
+const delivery = () => goodsUsd() >= FREE_FROM ? 0 : conv(DELIVERY);
+
+function renderCart() {
+  save();
+  $("cartCount").textContent = cart.reduce((s, l) => s + l.n, 0);
+  $("noPhone").hidden = true;
+  $("lines").replaceChildren(...cart.map((l, idx) => {
+    const item = byId(l.id), row = el("div", "line"), mid = el("div"), qty = el("div", "qty");
+    const step = d => { l.n = Math.min(99, l.n + d); if (l.n < 1) cart.splice(idx, 1); renderCart(); };
+    qty.append(btn("−", () => step(-1), "", T("Меньше", "Less")), el("span", "", l.n), btn("+", () => step(1), "", T("Больше", "More")));
+    mid.append(el("b", "", tr(item, "name")), el("small", "", cm(item.sizes[l.size][0]) + " · " + colorName(l.color)), qty);
+    const right = el("div", "right", show(conv(unit(l)) * l.n));
+    right.append(el("br"), btn(T("Удалить", "Remove"), () => { cart.splice(idx, 1); renderCart(); }, "link"));
+    row.append(image(picture(item, l.color), ""), mid, right);
+    return row;
+  }));
+  const sum = $("summary"); sum.replaceChildren();
+  $("order").hidden = !cart.length;
+  if (!cart.length) {
+    const e = el("div", "empty");
+    e.append(el("p", "", T("Корзина пока пуста.", "Your cart is empty.")), btn(T("Перейти в каталог", "Go to the catalog"), () => { $("cart").close(); $("catalog").scrollIntoView(); }, "primary"));
+    sum.append(e); return;
+  }
+  const free = el("div", "free", !delivery() ? T("✓ Доставка для вас бесплатная", "✓ You get free delivery") : T("До бесплатной доставки осталось ", "Left until free delivery: ") + show(conv(FREE_FROM) - goods()));
+  const bar = el("div", "bar"), fill = el("i"); fill.style.width = Math.min(100, goodsUsd() / FREE_FROM * 100) + "%"; bar.append(fill); free.append(bar);
+  const row = (a, b, cls) => { const r = el("div", "sum" + (cls ? " " + cls : "")); r.append(el("span", "", a), el("span", "", b)); return r; };
+  sum.append(free, row(T("Товары", "Items"), show(goods())), row(T("Доставка", "Delivery"), delivery() ? show(delivery()) : T("бесплатно", "free")), row(T("Итого", "Total"), show(goods() + delivery()), "total"));
+}
+function openCart() { $("toast").classList.remove("show"); renderCart(); $("cart").showModal(); }
+
+function openProduct(item) {
+  $("pName").textContent = tr(item, "name");
+  const box = el("div", "product"), img = image(picture(item, pick[item.id].color), tr(item, "name")), info = el("div", "info"), dl = el("dl");
+  const rows = [[T("Наполнитель", "Filling"), tr(item, "filler")], item.warmth ? [T("Теплота", "Warmth"), word(WARM[item.warmth])] : [T("Жёсткость", "Firmness"), word(FIRM[item.firm])], [T("Состав набора", "In the pack"), item.cat === "set" ? T("одеяло + 2 подушки", "blanket + 2 pillows") : T("1 шт.", "1 pc")], [T("Без пуха и шерсти", "Down- and wool-free"), item.clean ? T("да", "yes") : T("нет", "no")]];
+  rows.forEach(([a, b]) => dl.append(el("dt", "", a), el("dd", "", b)));
+  info.append(el("p", "", tr(item, "text")), dl, chooser(item, img), el("p", "meta", T("Цвет выбирается при заказе, на фото — образец.", "You choose the colour when ordering; the photo is a sample.")));
+  // после выбора цвета или размера карточка в каталоге тоже обновится при закрытии окна
+  box.append(img, info); $("pBody").replaceChildren(box); $("product").showModal();
+}
+$("product").addEventListener("close", () => { const y = scrollY; renderGrid(); scrollTo({ top: y, behavior: "instant" }); });
+
+/* подбор */
+const QUIZ = [
+  [["Как вам спится по ночам?", "How do you feel at night?"], [[["Мне жарко", "I’m hot"], 1], [["Когда как", "It varies"], 2], [["Я мёрзну", "I’m cold"], 3]]],
+  [["В какой позе вы обычно спите?", "How do you usually sleep?"], [[["На животе", "On my stomach"], 1], [["На спине", "On my back"], 2], [["На боку", "On my side"], 3]]],
+  [["Есть ли аллергия на пух или шерсть?", "Are you allergic to down or wool?"], [[["Да", "Yes"], true], [["Нет", "No"], false]]]
+];
+let answers = [];
+function renderQuiz() {
+  const box = $("quizBox"), n = answers.length;
+  if (n < QUIZ.length) {
+    const row = el("div", "answers");
+    QUIZ[n][1].forEach(([t, v]) => row.append(btn(word(t), () => { answers.push(v); renderQuiz(); box.querySelector("button").focus({ preventScroll: true }); })));
+    box.replaceChildren(el("div", "step", T("Вопрос ", "Question ") + (n + 1) + T(" из ", " of ") + QUIZ.length), el("h3", "", word(QUIZ[n][0])), row);
+    if (n) { const back = btn(T("← Назад", "← Back"), () => { answers.pop(); renderQuiz(); }, "ghost"); back.style.marginTop = "18px"; box.append(back); }
+    return;
+  }
+  const [warm, firm, allergy] = answers;
+  // ближайший по теплоте/жёсткости товар, среди подходящих по аллергии
+  const best = (type, key, want) => ITEMS.filter(i => i.cat === type && (!allergy || i.clean)).sort((a, b) => Math.abs(a[key] - want) - Math.abs(b[key] - want))[0];
+  const res = el("div", "results");
+  [best("blanket", "warmth", warm), best("pillow", "firm", firm)].forEach(i => {
+    const b = btn("", () => openProduct(i), "result"), t = el("span");
+    t.append(el("b", "", tr(i, "name")), el("br"), document.createTextNode(tr(i, "filler") + T(" · от ", " · from ") + money(i.sizes[0][1])));
+    b.append(image(picture(i, pick[i.id].color), ""), t); res.append(b);
+  });
+  box.replaceChildren(el("h3", "", T("Вам подойдёт:", "We suggest:")), res, btn(T("Пройти ещё раз", "Start again"), () => { answers = []; renderQuiz(); }, "ghost"));
+}
+
+/* размеры */
+const TWO = ["50×70 или 70×70, две", "two, 50×70 or 70×70"];
+const BEDS = [[90, "140×205", ["50×70, одна", "one, 50×70"]], [140, "172×205", ["50×70, две", "two, 50×70"]], [160, "200×220", TWO], [180, "200×220", TWO]];
+let bed = 1;
+function setBed(k) {
+  bed = k;
+  const [width, quilt, pillows] = BEDS[k], sc = 1.25, w = width * sc, x = 150 - w / 2;
+  const [qw, ql] = quilt.split("×").map(Number);
+  const set = (id, o) => Object.entries(o).forEach(([a, v]) => $(id).setAttribute(a, v));
+  set("bFrame", { x: x - 8, width: w + 16 }); set("bSheet", { x, width: w });
+  const two = width > 90, pw = two ? w / 2 - 12 : w - 24;
+  set("bP1", { x: x + (two ? 8 : 12), width: pw }); set("bP2", { x: x + w - pw - 8, width: two ? pw : 0 });
+  $("bP2").style.display = two ? "" : "none";
+  set("bQuilt", { x: 150 - qw * sc / 2, width: qw * sc, height: Math.min(190, ql * .88) });
+  $("bedChips").querySelectorAll("button").forEach((b, i) => { b.className = i === k ? "on" : ""; b.setAttribute("aria-pressed", i === k); });
+  const p1 = el("p", "", T("Одеяло: ", "Blanket: ")), p2 = el("p", "", T("Подушки: ", "Pillows: "));
+  p1.append(el("b", "", cm(quilt))); p2.append(el("b", "", word(pillows)));
+  $("sizeInfo").replaceChildren(p1, p2);
+}
+function renderChips() { $("bedChips").replaceChildren(...BEDS.map((b, k) => btn(T("Кровать ", "Bed ") + cm(b[0]), () => setBed(k)))); setBed(bed); }
+
+/* запуск */
+function renderCats() {
+  $("cats").replaceChildren(...[["blanket", ["от лёгких до зимних", "from light to winter"]], ["pillow", ["мягкие и упругие", "soft and firm"]], ["set", ["одеяло и две подушки", "a blanket and two pillows"]]].map(([k, sub]) => {
+    const b = btn("", () => { $("search").value = ""; $("season").value = "0"; setCat(k); $("catalog").scrollIntoView(); }, "cat");
+    const s = el("span", "", word(CATS[k])); s.append(el("small", "", word(sub)));
+    b.append(image(photo(k), ""), s);
+    return b;
+  }));
+}
+
+/* язык и валюта */
+const ATTRS = [["enLabel", "aria-label"], ["enPh", "placeholder"], ["enAlt", "alt"], ["enTitle", "title"]];
+const RU = new Map();   // исходные русские тексты страницы
+function translatePage() {
+  document.documentElement.lang = lang;
+  document.title = T("Тихий час — одеяла и подушки", "Quiet Hour — blankets and pillows");
+  document.querySelector('meta[name="description"]').content = T("Одеяла, подушки и спальные комплекты. Заказ в Telegram.", "Blankets, pillows and bedding sets. Order on Telegram.");
+  document.querySelectorAll("[data-en]").forEach(e => {
+    if (!RU.has(e)) RU.set(e, e.innerHTML);
+    e.innerHTML = lang === "en" ? e.dataset.en : RU.get(e);
+  });
+  ATTRS.forEach(([key, attr]) => document.querySelectorAll("*").forEach(e => {
+    if (e.dataset[key] === undefined) return;
+    const ru = "ru" + key;
+    if (e.dataset[ru] === undefined) e.dataset[ru] = e.getAttribute(attr);
+    e.setAttribute(attr, lang === "en" ? e.dataset[key] : e.dataset[ru]);
+  }));
+  const free = $("perkFree");
+  free.replaceChildren(el("b", "", T("Бесплатно от ", "Free from ") + money(FREE_FROM)), document.createTextNode(T("меньше — ", "below that — ") + money(DELIVERY)));
+  $("rateNote").textContent = T("Курс для рублей примерный (пример): 1 $ = " + RUB_RATE + " ₽", "Ruble prices use an example rate: $1 = " + RUB_RATE + " ₽");
+  [["langSwitch", lang], ["curSwitch", cur]].forEach(([id, v]) => $(id).querySelectorAll("button").forEach(b => { b.classList.toggle("active", b.dataset.v === v); b.setAttribute("aria-pressed", b.dataset.v === v); }));
+}
+function renderAll() {
+  try { localStorage.setItem("th_lang", lang); localStorage.setItem("th_cur", cur); } catch (e) {}
+  $("toast").classList.remove("show");
+  translatePage(); renderCats(); renderGrid(); renderCart(); renderQuiz(); renderChips();
+}
+$("langSwitch").querySelectorAll("button").forEach(b => b.onclick = () => { lang = b.dataset.v; renderAll(); });
+$("curSwitch").querySelectorAll("button").forEach(b => b.onclick = () => { cur = b.dataset.v; renderAll(); });
+$("search").oninput = renderGrid;
+$("season").onchange = () => { if (+$("season").value && cat === "pillow") cat = "all"; renderGrid(); };
+$("sort").onchange = renderGrid;
+$("openCart").onclick = openCart;
+$("toastCart").onclick = openCart;
+$("openFav").onclick = () => { onlyFav = true; cat = "all"; $("search").value = ""; $("season").value = "0"; renderGrid(); $("catalog").scrollIntoView(); };
+document.querySelectorAll("dialog").forEach(d => {
+  d.querySelector("[data-close]").onclick = () => d.close();
+  d.addEventListener("click", e => { if (e.target === d) d.close(); });
+});
+
+$("order").onsubmit = e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const lines = cart.map(l => { const i = byId(l.id); return "• " + tr(i, "name") + ", " + cm(i.sizes[l.size][0]) + ", " + colorName(l.color).toLowerCase() + " × " + l.n + " = " + show(conv(unit(l)) * l.n); });
+  const msg = [T("Здравствуйте! Хочу заказать:", "Hello! I would like to order:"), ...lines, T("Доставка: ", "Delivery: ") + (delivery() ? show(delivery()) : T("бесплатно", "free")), T("Итого: ", "Total: ") + show(goods() + delivery()), "",
+    T("Имя: ", "Name: ") + f.get("who").trim(), T("Телефон: ", "Phone: ") + f.get("phone").trim(), T("Адрес: ", "Address: ") + f.get("address").trim(), f.get("comment").trim() && T("Комментарий: ", "Comment: ") + f.get("comment").trim()].join("\n").trim();
+  const user = TELEGRAM.trim().replace(/^(https?:\/\/)?(t\.me\/)?@?/, "");
+  if (user) window.open("https://t.me/" + user + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+  $("orderText").value = msg; $("copy").textContent = T("Скопировать заказ", "Copy order");
+  $("noteText").textContent = user
+    ? T("Открываем Telegram: нажмите там «Отправить», чтобы заказ дошёл. Если текст не появился, скопируйте его отсюда и вставьте в чат:", "Opening Telegram: press Send there so the order reaches us. If the text is missing, copy it from here into the chat:")
+    : T("Telegram магазина ещё не указан. Текст заказа готов, его можно скопировать:", "The shop’s Telegram is not set yet. Your order text is ready to copy:");
+  $("noPhone").hidden = false; $("noPhone").scrollIntoView({ block: "nearest" });
+
+};
+$("copy").onclick = () => {
+  const done = () => $("copy").textContent = T("✓ Скопировано", "✓ Copied");
+  const old = () => { $("orderText").select(); if (document.execCommand("copy")) done(); };
+  navigator.clipboard ? navigator.clipboard.writeText($("orderText").value).then(done, old) : old();
+};
+
+$("favCount").textContent = favs.length;
+renderAll();
+</script>
+</body>
+</html>
